@@ -30,6 +30,8 @@ def test_defaults(monkeypatch) -> None:
     # System-1 knowledge surfacing enabled by default after the task3 DGX floor
     # sweep (#413 additive), routing-safe (person recall 1.000).
     assert settings.additive_self_answer_enabled is True
+    # #118: on since the circle was measured with knowledge as a candidate.
+    assert settings.knowledge_retrieval_enabled is True
     assert settings.additive_self_answer_floor == 0.20
     assert settings.cors_origins == ("http://localhost:3000",)
     assert isinstance(settings.fixtures_dir, Path)

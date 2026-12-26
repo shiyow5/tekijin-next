@@ -256,10 +256,10 @@ class Settings(BaseSettings):
     # read; the composer decides whether an article answers the question, and only
     # the articles the answer cites are counted. A question asking for a person
     # (C1 ``seeks_person``) still goes to a person. Needs ``self_answer_enabled``.
-    # The earlier version answered from the nearest articles without an LLM and
-    # lowered the circle's scores (#113), so this stays OFF until the circle's
-    # questions are measured again with knowledge on.
-    knowledge_retrieval_enabled: bool = False
+    # ENABLED by default since the circle's 36 questions were measured with it
+    # (PR #119: correct citations 21 -> 22 of 22, none of the 6 questions to refuse
+    # answered, person questions unchanged). Without verified knowledge it is inert.
+    knowledge_retrieval_enabled: bool = True
     # The cosine-similarity floor a verified article must clear to be offered to the
     # composer (#118). 0.20 was calibrated on the company-era knowledge units (#357
     # slice 4b) for answering directly; as a candidate floor it only bounds what
